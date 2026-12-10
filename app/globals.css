@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #011421;
-  --foreground: #f2f8fb;
+  --background: #101010;
+  --foreground: #f6f5f1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-satoshi), sans-serif;
-  --font-mono: var(--font-satoshi), sans-serif;
+  --font-mono: var(--font-martian), monospace;
 
   --animate-blink: blink 1.1s step-end infinite;
 
@@ -25,4 +25,10 @@ body {
   color: var(--foreground);
   font-weight: 300;
   font-family: var(--font-satoshi), sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

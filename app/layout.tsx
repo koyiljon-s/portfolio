@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Martian_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
@@ -23,6 +24,9 @@ const satoshi = localFont({
   display: "swap",
 });
 
+// For code and small labels.
+const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-martian", display: "swap" });
+
 const title = "Koyiljon's I/O";
 const description = "Koyiljon Sultonaliev, a software engineer building AI products from screen to server.";
 
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#011421",
+  themeColor: "#101010",
 };
 
 export default function RootLayout({
@@ -45,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${satoshi.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${satoshi.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <ThemeProvider theme={theme}>
