@@ -48,9 +48,14 @@
 .envelope[data-depth="0"] { z-index: 5; }
 .envelope[data-depth="1"] { z-index: 4; transform: translateY(2.5rem) scale(0.97); }
 .envelope[data-depth="2"] { z-index: 3; transform: translateY(4.75rem) scale(0.94); }
-.envelope[data-depth="3"] { z-index: 2; transform: translateY(5rem) scale(0.9); opacity: 0; }
-/* The letter just read leaves upwards. */
-.envelope[data-depth="4"] { z-index: 6; transform: translateY(-9rem) rotate(-5deg); opacity: 0; pointer-events: none; }
+.envelope:not([data-depth="0"], [data-depth="1"], [data-depth="2"]) { z-index: 2; transform: translateY(5rem) scale(0.9); opacity: 0; }
+/* The letter just read leaves upwards, then joins the back of the pile. */
+.envelope[data-sent="true"] { animation: send 0.8s; }
+@keyframes send {
+  0% { z-index: 6; transform: none; opacity: 1; animation-timing-function: ease-in; }
+  45% { z-index: 6; transform: translateY(-9rem) rotate(-5deg); opacity: 0; }
+  46% { z-index: 1; transform: translateY(3rem) scale(0.9); opacity: 0; animation-timing-function: ease-out; }
+}
 .front { position: absolute; inset: 0; border-radius: 8px; background: var(--grain), var(--paper); box-shadow: 0 2px 0 rgb(0 0 0 / 0.25), 0 14px 30px -12px rgb(0 0 0 / 0.7); }
 .flap { position: absolute; inset: auto 0 calc(100% - 8px); height: 5.75rem; border-radius: 10px 10px 0 0; background: var(--grain), linear-gradient(color-mix(in srgb, var(--paper) 80%, #101010), color-mix(in srgb, var(--paper) 62%, #101010)); clip-path: polygon(1.6% 0, 98.4% 0, 100% 100%, 0 100%); }
 .slip { position: absolute; left: 5%; right: 5%; bottom: calc(100% - 1.5rem); height: 4.75rem; padding: 1.15rem 1.25rem; font-family: var(--mono); font-size: 0.8125rem; white-space: nowrap; color: var(--black); background: var(--sheet); clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%); transition: transform 0.5s 0.2s cubic-bezier(0.3, 0.9, 0.3, 1); }
@@ -114,6 +119,7 @@
 .background { padding: clamp(6rem, 14vh, 10rem) var(--pad); }
 .pair { --card: var(--sheet); --on: var(--black); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.75rem; margin-top: clamp(2.5rem, 7vh, 4rem); max-width: 62rem; }
 .school { --card: var(--indigo); --on: #fff; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); max-width: 46rem; margin: 1.25rem 0 0 auto; }
+.certificates { --card: var(--tan); grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); max-width: 46rem; margin-top: 1.25rem; }
 .piece { position: relative; padding: 1.6rem; border-radius: 12px; color: var(--on); background: var(--grain), var(--card); line-height: 1.45; font-size: 1.0625rem; }
 .piece:first-child { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
 .piece:first-child::before, .piece:first-child::after { content: ""; position: absolute; left: calc(100% - 1px); width: calc(1.75rem + 2px); height: 1.5rem; background: var(--card); clip-path: polygon(0 0, 28% 25%, 72% 25%, 100% 0, 100% 100%, 72% 75%, 28% 75%, 0 100%); }
@@ -185,7 +191,7 @@
   .root .reader button { font-size: 1.3125rem; }
   .root .reader button span { font-size: 0.5625rem; }
 
-  .pair, .school { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .pair, .school, .certificates { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .piece:first-child::before, .piece:first-child::after { left: auto; top: calc(100% - 1px); bottom: auto; width: 1.5rem; height: calc(1.25rem + 2px); clip-path: polygon(0 0, 100% 0, 75% 28%, 75% 72%, 100% 100%, 0 100%, 25% 72%, 25% 28%); }
   .piece:first-child::before { left: 1.6rem; }
   .piece:first-child::after { right: 1.6rem; }

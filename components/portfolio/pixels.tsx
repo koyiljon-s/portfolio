@@ -25,24 +25,14 @@ export const ICONS: string[][] = [
     "..n.n.n.n..", ".nnnnnnnnn.", "nnvvvvvvvnn", ".nvwwwwwvn.", "nnvwmmmwvnn", ".nvwmmmwvn.",
     "nnvwmmmwvnn", ".nvwwwwwvn.", "nnvvvvvvvnn", ".nnnnnnnnn.", "..n.n.n.n..",
   ],
-  // WakilAI: scales.
-  [
-    ".....c.....", ".wwwwwwwww.", ".w...w...w.", "w.w..w..w.w", "w.w..w..w.w", "mmm..w..mmm",
-    "mmm..w..mmm", ".....w.....", ".....w.....", "...wwwww...", "..wwwwwww..",
-  ],
-  // KumushAI: a microphone.
+  // Kumush AI: a microphone.
   [
     "....www....", "...wwwww...", "...wcwcw...", "...wwwww...", ".c.wcwcw.c.", ".c.wwwww.c.",
     ".c..www..c.", "..c.....c..", "...ccccc...", ".....c.....", "...ccccc...",
   ],
-  // Scaleworks: database discs.
+  // Orcyn: one proof split across four machines.
   [
-    "..nnnnnnn..", ".ncccccccn.", ".nnnnnnnnn.", ".nwwwwwwwn.", ".nnnnnnnnn.", ".nmmmmmmmn.",
-    ".nnnnnnnnn.", ".nwwwwwwwn.", ".nnnnnnnnn.", ".nvvvvvvvn.", "..nnnnnnn..",
-  ],
-  // Academy Platform: a terminal.
-  [
-    "wwwwwwwwwww", "wmmwwwwwwww", "wwwwwwwwwww", "wnnnnnnnnnw", "wncnnnnnnnw", "wnncnnnnnnw",
-    "wnnncnnnnnw", "wnncnnnnnnw", "wncnnmmmnnw", "wnnnnnnnnnw", "wwwwwwwwwww",
+    "nnn.....nnn", "ncn.....ncn", "nnnn...nnnn", "...nnnnn...", "...nmmmn...", "...nmwmn...",
+    "...nmmmn...", "...nnnnn...", "nnnn...nnnn", "ncn.....ncn", "nnn.....nnn",
   ],
 ];

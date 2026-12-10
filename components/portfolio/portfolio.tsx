@@ -3,12 +3,12 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import { useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
 import BracketArrow from "@/components/ui/bracket-arrow";
-import { CONTACT, EDUCATION, EXPERIENCE, NUMBERS, PROJECTS, SKILLS } from "@/lib/resume";
+import { CERTIFICATIONS, CONTACT, EDUCATION, EXPERIENCE, NUMBERS, PROJECTS, SKILLS } from "@/lib/resume";
 import { Drawing, Mesh } from "./mesh";
 import { ICONS, Pixels } from "./pixels";
 import s from "./portfolio.module.css";
 
-const MESH = ["Python", "Docker", "Next.js", "PostgreSQL", "Go", "AWS", "FastAPI", "Redis", "TypeScript"];
+const MESH = ["Python", "Docker", "Next.js", "PostgreSQL", "Go", "AWS", "FastAPI", "React", "TypeScript"];
 
 // Envelope and ink, newest project first.
 const PAPER = [["#ff6600", "#101010"], ["#ccb39f", "#101010"], ["#abc9e1", "#101010"], ["#3a3ad6", "#ffffff"], ["#e9e9e3", "#101010"]];
@@ -19,7 +19,11 @@ const sent = (dates: string) => dates.split(" to ")[0];
 export default function Portfolio() {
   const [front, setFront] = useState(0);
   const [picked, setPicked] = useState(0);
-  const next = () => setFront((f) => (f + 1) % LETTERS.length);
+  const [moved, setMoved] = useState(false);
+  const next = () => {
+    setMoved(true);
+    setFront((f) => (f + 1) % LETTERS.length);
+  };
 
   return (
     <div className={s.root} id="top">
@@ -47,7 +51,7 @@ export default function Portfolio() {
             {LETTERS.map((p, i) => {
               const depth = (i - front + LETTERS.length) % LETTERS.length;
               return (
-                <div key={p.name} className={s.envelope} data-depth={depth} style={tint(i)} aria-hidden={depth !== 0}>
+                <div key={p.name} className={s.envelope} data-depth={depth} data-sent={moved && depth === LETTERS.length - 1} style={tint(i)} aria-hidden={depth !== 0}>
                   <div className={s.flap} />
                   <div className={s.slip}><span>open(</span>{`"${p.name}"`}<span>)</span></div>
                   <div className={s.front}>
@@ -64,7 +68,7 @@ export default function Portfolio() {
         </section>
 
         <section id="work" className={s.work}>
-          <h2>Five projects, five letters</h2>
+          <h2>Three projects, three letters</h2>
           <div className={s.reader}>
             <ul>
               {LETTERS.map((p, i) => (
@@ -103,7 +107,7 @@ export default function Portfolio() {
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>{value}</dd>
-                <Seeds count={[230, 450, 370, 8][i]} />
+                <Seeds {...DOTS[i]} />
               </div>
             ))}
           </dl>
@@ -114,7 +118,7 @@ export default function Portfolio() {
           <div className={s.pair}>
             <div className={s.piece}>
               <h3>{EXPERIENCE.role}</h3>
-              <p>{EXPERIENCE.org}<br />{EXPERIENCE.dates}</p>
+              <p>{EXPERIENCE.type}<br />{EXPERIENCE.org}<br />{EXPERIENCE.location}<br />{EXPERIENCE.dates}</p>
             </div>
             <div className={s.piece}>
               <ul>{EXPERIENCE.points.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -122,7 +126,13 @@ export default function Portfolio() {
           </div>
           <div className={`${s.pair} ${s.school}`}>
             <div className={s.piece}><h3>{EDUCATION.degree}</h3></div>
-            <div className={s.piece}><p>{EDUCATION.school}<br />{EDUCATION.dates}</p></div>
+            <div className={s.piece}><p>{EDUCATION.school}<br />{EDUCATION.location}<br />{EDUCATION.dates}</p></div>
+          </div>
+          <div className={`${s.pair} ${s.certificates}`}>
+            <div className={s.piece}><h3>Certifications</h3></div>
+            <div className={s.piece}>
+              <ul>{CERTIFICATIONS.map((x) => <li key={x.name}>{x.name}<br />{x.from}, {x.date}</li>)}</ul>
+            </div>
           </div>
         </section>
 
@@ -147,27 +157,30 @@ function Postmark({ date }: { date: string }) {
       <circle cx="40" cy="40" r="37" />
       <circle cx="40" cy="40" r="30" />
       {[20, 33, 46, 59].map((y) => <path key={y} d={`M80 ${y}q9 -7 18 0t18 0t18 0t14 0`} />)}
-      <text x="40" y="37">INCHEON</text>
+      <text x="40" y="37">{CONTACT.city.toUpperCase()}</text>
       <text x="40" y="50">{date}</text>
     </svg>
   );
 }
 
-/** Dots laid out like seeds in a sunflower. One dot stands for 100, 10, 1 and 1. */
-function Seeds({ count }: { count: number }) {
+// In NUMBERS order: a dot is 100 instructions, 10 users, 1% of memory (lit is still used), 1 prover.
+const DOTS: { count: number; lit?: number }[] = [{ count: 230 }, { count: 450 }, { count: 100, lit: 40 }, { count: 4 }];
+
+/** Dots laid out like seeds in a sunflower. */
+function Seeds({ count, lit }: { count: number; lit?: number }) {
   const few = count < 20;
   return (
     <svg viewBox="-50 -50 100 100" className={s.seeds} aria-hidden="true">
       {Array.from({ length: count }, (_, i) => {
-        const angle = few ? (i / count) * Math.PI * 2 : i * 2.39996;
-        const far = few ? 33 : 47 * Math.sqrt((i + 0.5) / count);
+        const angle = few ? ((i + 0.5) / count) * Math.PI * 2 : i * 2.39996;
+        const far = few ? 29 : 47 * Math.sqrt((i + 0.5) / count);
         return (
           <circle
             key={i}
             cx={(Math.cos(angle) * far).toFixed(2)}
             cy={(Math.sin(angle) * far).toFixed(2)}
-            r={few ? 9 : (30 / Math.sqrt(count)).toFixed(2)}
-            data-tone={(i * 7 + (i % 13)) % 5}
+            r={few ? 17 : (30 / Math.sqrt(count)).toFixed(2)}
+            data-tone={lit ? (i < lit ? 0 : 2) : (i * 7 + (i % 13)) % 5}
           />
         );
       })}
